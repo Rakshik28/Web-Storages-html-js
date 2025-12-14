@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+</head>
+<body>
+<link rel="stylesheet" href="login.html">
+<center>
+<h2>Register</h2>
+
+<input type="text" id="name" placeholder="Enter Name"><br><br>
+<input type="password" id="password" placeholder="Enter Password"><br><br>
+<button onclick="saveData()">Submit</button>
+</center>
+<script>
+function saveData() {
+    var name = document.getElementById("name").value;
+    var password = document.getElementById("password").value;
+
+    if (name === "" || password === "") {
+        alert("All fields are required");
+        return;
+    }
+
+    localStorage.setItem("name", name);
+    localStorage.setItem("password", password);
+
+    window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>

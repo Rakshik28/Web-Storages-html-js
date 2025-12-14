@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+</head>
+<body>
+<link rel="stylesheet" href="home.html">
+<center>
+<h2>Login</h2>
+<input type="text" id="loginName" placeholder="Enter Name"><br><br>
+<input type="password" id="loginPassword" placeholder="Enter Password"><br><br>
+<button onclick="checkLogin()">Login</button>
+
+<p id="error" style="color:red;"></p>
+</center>
+<script>
+function checkLogin() {
+    var loginName = document.getElementById("loginName").value;
+    var loginPassword = document.getElementById("loginPassword").value;
+
+    var storedName = localStorage.getItem("name");
+    var storedPassword = localStorage.getItem("password");
+
+    if (loginName === storedName && loginPassword === storedPassword) {
+        window.location.href = "home.html";
+    } else {
+        document.getElementById("error").innerText = "Invalid username or password";
+    }
+}
+</script>
+
+</body>
+</html>
